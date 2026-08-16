@@ -1,22 +1,22 @@
 ---
 name: config-gc
-description: Garbage collection for your Claude Code configuration. Periodically scans ~/.claude (skills, memory, hooks, permissions, MCP servers, caches) for redundant, stale, orphaned, or low-value items, then walks the user through a confirm-each-deletion cleanup. Use when the user says "clean up my config", "config GC", "too many skills", "audit my setup", "my .claude is bloated", or asks for a periodic config review.
+description: Garbage collection for your Antigravity configuration. Periodically scans ~/.claude (skills, memory, hooks, permissions, MCP servers, caches) for redundant, stale, orphaned, or low-value items, then walks the user through a confirm-each-deletion cleanup. Use when the user says "clean up my config", "config GC", "too many skills", "audit my setup", "my .claude is bloated", or asks for a periodic config review.
 metadata:
   origin: ECC
 ---
 
-# Config GC — Garbage Collection for Claude Code Setups
+# Config GC — Garbage Collection for Antigravity Setups
 
 Borrowed from runtime garbage collection: periodically scan for objects that are no longer referenced, redundant, expired, or low-value, and reclaim the space. The critical difference: **here, collection requires a human in the loop. Never delete autonomously.**
 
 ## When to Activate
 
-- The user asks to clean up, audit, or slim down their Claude Code configuration
+- The user asks to clean up, audit, or slim down their Antigravity configuration
 - The user complains about too many skills, noisy hooks, or slow session startup
 - A monthly/periodic config review is due
 - After installing a large skill pack (e.g. this repo), to reconcile overlaps with existing setup
 
-Do NOT activate for: cleaning project source code (that's refactoring), clearing chat history, or uninstalling Claude Code itself.
+Do NOT activate for: cleaning project source code (that's refactoring), clearing chat history, or uninstalling Antigravity itself.
 
 ## Design Philosophy
 
@@ -31,7 +31,7 @@ Do NOT activate for: cleaning project source code (that's refactoring), clearing
 
 | # | Channel | Path | Staleness / redundancy signals |
 |---|---------|------|--------------------------------|
-| 1 | Skills | `~/.claude/skills/*/` | Heavily overlapping names; never triggered in recent transcripts; domain mismatch with the user's actual work; broken or empty SKILL.md |
+| 1 | Skills | `~/.agents/skills/*/` | Heavily overlapping names; never triggered in recent transcripts; domain mismatch with the user's actual work; broken or empty SKILL.md |
 | 2 | Memory | `~/.claude/**/memory/*.md` + its index | Multiple index entries for one topic; contents contradicting newer entries; dates that have passed; orphan files missing from the index; sub-100-word fragments that should merge |
 | 3 | Hooks | `~/.claude/hooks/` + settings | Scripts present on disk but referenced by no hook config; old versions superseded by rewrites |
 | 4 | Permissions | `permissions.allow` in `settings.json` / `settings.local.json` | Duplicate entries; specific entries already covered by a wildcard (e.g. `Bash(git push)` when `Bash(*)` is allowed); one-off grants from past experiments |
@@ -83,7 +83,7 @@ Soft-delete with undo path (capture the date once so the log can't disagree with
 ```bash
 gc_date=$(date +%Y-%m-%d)
 mkdir -p ~/.claude/_gc_trash/$gc_date
-mv ~/.claude/skills/dead-skill ~/.claude/_gc_trash/$gc_date/
+mv ~/.agents/skills/dead-skill ~/.claude/_gc_trash/$gc_date/
 echo "$(date -Iseconds) moved skills/dead-skill -> _gc_trash/$gc_date/ (undo: mv back)" >> ~/.claude/gc_log.md
 ```
 
@@ -102,7 +102,7 @@ jq '.permissions.allow -= ["Bash(git push)"]' ~/.claude/settings.local.json.bak 
 - **Hard-deleting on first pass.** If there's no `_gc_trash/` copy or `.disabled` rename, you did it wrong.
 - **Treating "old" as "dead".** A skill untouched for 60 days may be seasonal (tax season, quarterly reviews). Age is a signal, not a verdict — that's why a human confirms.
 - **Cleaning memory by truncation.** Merging two contradicting memory files requires reading both and keeping the newer truth, not deleting the longer one.
-- **Touching anything outside `~/.claude`** (or the project's `.claude/`). Config GC never wanders into source trees.
+- **Touching anything outside `~/.claude`** (or the project's `.agents/`). Config GC never wanders into source trees.
 
 ## Best Practices
 

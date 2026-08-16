@@ -8,7 +8,7 @@ metadata:
 # Council
 
 Convene four advisors for ambiguous decisions:
-- the in-context Claude voice
+- the in-context Agent voice
 - a Skeptic subagent
 - a Pragmatist subagent
 - a Critic subagent

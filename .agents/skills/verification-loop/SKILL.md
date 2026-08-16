@@ -1,6 +1,6 @@
 ---
 name: verification-loop
-description: "A comprehensive verification system for Claude Code sessions. Use when verifying a Claude Code session's work before claiming it is complete."
+description: "A comprehensive verification system for Antigravity sessions. Use when verifying a Antigravity session's work before claiming it is complete."
 license: MIT
 metadata:
   origin: ECC
@@ -8,7 +8,7 @@ metadata:
 
 # Verification Loop Skill
 
-A comprehensive verification system for Claude Code sessions.
+A comprehensive verification system for Antigravity sessions.
 
 ## When to Use
 

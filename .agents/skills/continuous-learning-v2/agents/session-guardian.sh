@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # session-guardian.sh — Observer session guard
 # Exit 0 = proceed. Exit 1 = skip this observer cycle.
-# Called by observer-loop.sh before spawning any Claude session.
+# Called by observer-loop.sh before spawning any Agent session.
 #
 # Config (env vars, all optional):
 #   OBSERVER_INTERVAL_SECONDS    default: 300   (per-project cooldown)

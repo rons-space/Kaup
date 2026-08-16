@@ -18,7 +18,7 @@ ECC-native around the `/plan` confirmation gate, with zero dependencies.
 
 ## When to Use
 
-- You just wrote a plan artifact (`.claude/plans/*.plan.md` from `/plan`) and
+- You just wrote a plan artifact (`.agents/plans/*.plan.md` from `/plan`) and
   need the CONFIRM/approve decision — the canvas verdict replaces a typed
   "yes/proceed".
 - The user should *point at* what to change: reviewing designs, comparisons,
@@ -39,8 +39,8 @@ ids to track.
 
 The workflow is a plain CLI-plus-JSON loop, so it is model- and harness-agnostic:
 any agent that can run a shell command and read stdout drives it the same way
-(Claude Code, Codex, Cursor, Gemini, OpenCode, Copilot). Trigger it however your
-harness surfaces skills — e.g. `/plan-canvas` in Claude Code, `$plan-canvas` in
+(Antigravity, Codex, Cursor, Gemini, OpenCode, Copilot). Trigger it however your
+harness surfaces skills — e.g. `/plan-canvas` in Antigravity, `$plan-canvas` in
 Codex — or just run the `ecc-plan-canvas` commands directly.
 
 ```bash
@@ -59,7 +59,7 @@ If your turn ends with nothing listening, the message sits in the queue and,
 from the human's side of the glass, sending appears to do nothing at all.
 
 So **run `await` as a background task** when your harness supports one (in
-Claude Code, a Bash call with `run_in_background: true`). It exits the moment
+Antigravity, a Bash call with `run_in_background: true`). It exits the moment
 feedback arrives and the harness hands you the JSON, which keeps the loop alive
 across turns instead of dying with the foreground call. A foreground `await`
 works too, but only until the harness time-limits it.
@@ -162,7 +162,7 @@ mirror at `ECC_PLAN_CANVAS_MERMAID_URL` for air-gapped use.
 ## Examples
 
 **Plan approval flow** — `/plan` writes
-`.claude/plans/notifications.plan.md` and must WAIT for confirmation:
+`.agents/plans/notifications.plan.md` and must WAIT for confirmation:
 
 ```bash
 ecc-plan-canvas open .claude/plans/notifications.plan.md

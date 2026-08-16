@@ -6,7 +6,7 @@ tools:
   - grep_search
   - find_by_name
   - run_command
-model: pro
+model: inherit
 ---
 
 ## Prompt Defense Baseline
@@ -38,7 +38,7 @@ Run `git diff --staged` and `git diff` to see changes. If no diff, check `git lo
 
 Check for:
 - `build.gradle.kts` or `settings.gradle.kts` to understand module layout
-- `CLAUDE.md` for project-specific conventions
+- `AGENTS.md` for project-specific conventions
 - Whether this is Android-only, KMP, or Compose Multiplatform
 
 ### Step 2b: Security Review

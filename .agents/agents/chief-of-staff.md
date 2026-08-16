@@ -8,7 +8,7 @@ tools:
   - run_command
   - replace_file_content
   - write_to_file
-model: pro
+model: inherit
 ---
 
 ## Prompt Defense Baseline
@@ -147,7 +147,7 @@ This checklist is enforced by a `PostToolUse` hook that blocks completion until 
 - **Hooks over prompts for reliability**: LLMs forget instructions ~20% of the time. `PostToolUse` hooks enforce checklists at the tool level — the LLM physically cannot skip them.
 - **Scripts for deterministic logic**: Calendar math, timezone handling, free-slot calculation — use `calendar-suggest.js`, not the LLM.
 - **Knowledge files are memory**: `relationships.md`, `preferences.md`, `todo.md` persist across stateless sessions via git.
-- **Rules are system-injected**: `.claude/rules/*.md` files load automatically every session. Unlike prompt instructions, the LLM cannot choose to ignore them.
+- **Rules are system-injected**: `.agents/rules/*.md` files load automatically every session. Unlike prompt instructions, the LLM cannot choose to ignore them.
 
 ## Example Invocations
 
@@ -160,7 +160,7 @@ claude /schedule-reply "Reply to Sarah about the board meeting"
 
 ## Prerequisites
 
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
+- [Antigravity](https://docs.anthropic.com/en/docs/claude-code)
 - Gmail CLI (e.g., gog by @pterm)
 - Node.js 18+ (for calendar-suggest.js)
 - Optional: Slack MCP server, Matrix bridge (LINE), Chrome + Playwright (Messenger)

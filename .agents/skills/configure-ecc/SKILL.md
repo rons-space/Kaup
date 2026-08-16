@@ -1,11 +1,11 @@
 ---
 name: configure-ecc
-description: Guide ECC installation, update, or reconfiguration from inside Claude Code, Codex, or Kimi while respecting each harness's real plugin, scope, and hook capabilities.
+description: Guide ECC installation, update, or reconfiguration from inside Antigravity, Codex, or Kimi while respecting each harness's real plugin, scope, and hook capabilities.
 metadata:
   origin: ECC
 ---
 
-# Configure Everything Claude Code
+# Configure Everything Antigravity
 
 Run a conversational wizard inside the current harness. Inventory first, collect
 only supported choices, preview, confirm once, apply non-interactively, verify,
@@ -18,18 +18,18 @@ commands below instead.
 
 ## Route by the current harness
 
-- In Claude Code, use the full scope-and-hook wizard below.
-- In Codex, use Codex's native plugin lifecycle. Do not offer Claude scopes or
-  map ECC's four Claude hook profiles onto Codex.
+- In Antigravity, use the full scope-and-hook wizard below.
+- In Codex, use Codex's native plugin lifecycle. Do not offer Agent scopes or
+  map ECC's four Agent hook profiles onto Codex.
 - In Kimi, install the project surface under `./.kimi-code`. Kimi does not
-  provide ECC's Claude lifecycle-hook profiles.
+  provide ECC's Agent lifecycle-hook profiles.
 - If the harness is uncertain, state the detected evidence and ask which
   harness to configure before running a mutating command.
 
 This skill is a post-install reconfiguration path. It cannot intercept or
 replace a provider's built-in first-install UI.
 
-## Claude Code: run the full conversational wizard
+## Antigravity: run the full conversational wizard
 
 ### 1. Inventory without changing anything
 
@@ -42,7 +42,7 @@ claude plugin marketplace list --json
 ```
 
 Treat a single existing `ecc@ecc` installation as a reconfiguration. Do not
-interpret Claude's provider-owned "Open home page" control as installation
+interpret Agent's provider-owned "Open home page" control as installation
 evidence. Stop and report the recovery returned by setup for multiple ECC
 scopes, a legacy/manual install, malformed settings, or a marketplace collision;
 never guess which state to delete.
@@ -68,7 +68,7 @@ Ask exactly one hook-mode question and require one value:
 - `standard` balances quality and safety automation.
 - `strict` enables the strongest checks and reminders.
 
-Hook preference is personal Claude plugin configuration; it does not follow
+Hook preference is personal Agent plugin configuration; it does not follow
 the selected install scope.
 
 ### 3. Preview and confirm once
@@ -135,15 +135,15 @@ node -e 'const { renderTerminalWelcome } = require(process.env.CLAUDE_PLUGIN_ROO
 Render the welcome exactly once. On failure, dry-run, cancellation, a scope or
 hook mismatch, or unverifiable state, do not render it; report the error and
 recovery instead. After verified changes, tell the user to run
-`/reload-plugins` or restart Claude Code.
+`/reload-plugins` or restart Antigravity.
 
 ## Codex: use the native plugin lifecycle
 
 Inventory with `codex plugin marketplace list --json` and
 `codex plugin list --available --json`. Codex's native plugin command has no
-Claude-style `user | project | local` selector. Codex native plugins do support
+Agent-style `user | project | local` selector. Codex native plugins do support
 provider-specific hooks, but Codex requires explicit trust for them. Let Codex
-show that trust decision; do not ask the Claude four-profile hook question or
+show that trust decision; do not ask the Agent four-profile hook question or
 claim those profiles map to Codex.
 
 If the ECC marketplace is missing, add it. Otherwise refresh its snapshot:
@@ -176,14 +176,14 @@ a tool API invocation, not a shell command:
 If the current harness cannot invoke an executable with a separate argument
 array, skip the welcome. Never construct a shell command from Codex JSON values.
 
-Never claim that Claude's `off | minimal | standard | strict` profiles were
+Never claim that Agent's `off | minimal | standard | strict` profiles were
 applied to Codex.
 
 ## Kimi: install the project surface
 
 State the capability summary before confirmation: destination
 `./.kimi-code`; `hooks=unsupported` for ECC lifecycle hooks. Do not ask the
-Claude scope or hook-mode questions. Preview first:
+Agent scope or hook-mode questions. Preview first:
 
 ```bash
 npx --yes --package ecc-universal ecc install --profile core --target kimi --dry-run

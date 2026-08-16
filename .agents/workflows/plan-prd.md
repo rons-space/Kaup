@@ -16,7 +16,7 @@ Produces a **Product Requirements Document** — the requirements-phase artifact
 | Frame the problem and users | Design the architecture |
 | Capture success criteria and scope | Pick files or write patterns |
 | List open questions and risks | Enumerate implementation tasks |
-| Write `.claude/prds/{name}.prd.md` | Produce an implementation plan — that's `/plan` |
+| Write `.agents/prds/{name}.prd.md` | Produce an implementation plan — that's `/plan` |
 
 If you find yourself writing implementation detail, stop and cut it. It belongs in `/plan`.
 
@@ -72,7 +72,7 @@ Create the directory if needed, write the PRD, and report.
 mkdir -p .claude/prds
 ```
 
-**Output path**: `.claude/prds/{kebab-case-name}.prd.md`
+**Output path**: `.agents/prds/{kebab-case-name}.prd.md`
 
 #### PRD Template
 

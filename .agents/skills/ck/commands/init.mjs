@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * ck — Context Keeper v2
- * init.mjs — auto-detect project info and output JSON for Claude to confirm
+ * init.mjs — auto-detect project info and output JSON for Agent to confirm
  *
  * Usage: node init.mjs
  * stdout: JSON with auto-detected project info
@@ -97,8 +97,8 @@ if (gitConfig) {
   if (repoMatch) output.repo = repoMatch[1].trim();
 }
 
-// ── CLAUDE.md ─────────────────────────────────────────────────────────────────
-const claudeMd = readFile('CLAUDE.md');
+// ── AGENTS.md ─────────────────────────────────────────────────────────────────
+const claudeMd = readFile('AGENTS.md');
 if (claudeMd) {
   const goal = extractSection(claudeMd, 'Current Goal');
   if (goal && !output.goal) output.goal = goal.split('\n')[0].trim();

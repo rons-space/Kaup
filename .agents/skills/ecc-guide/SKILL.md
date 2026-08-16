@@ -7,7 +7,7 @@ metadata:
 
 # ECC Guide
 
-Use this skill when a user needs help understanding, navigating, installing, or choosing parts of Everything Claude Code.
+Use this skill when a user needs help understanding, navigating, installing, or choosing parts of Everything Antigravity.
 
 ## When To Use
 
@@ -126,7 +126,7 @@ Use `/project-init` when the user wants ECC configured for a target repo. The ex
 
 1. detect the stack from project files
 2. resolve a dry-run install plan
-3. inspect existing `CLAUDE.md` and settings files
+3. inspect existing `AGENTS.md` and settings files
 4. ask before applying changes
 5. keep generated guidance minimal and repo-specific
 
@@ -135,7 +135,7 @@ Use `/project-init` when the user wants ECC configured for a target repo. The ex
 Ask for the target harness and install path first, then inspect:
 
 - plugin install metadata
-- `.claude/`, `.cursor/`, `.codex/`, `.gemini/`, `.opencode/`, `.codebuddy/`, `.joycode/`, or `.qwen/`
+- `.agents/`, `.cursor/`, `.codex/`, `.gemini/`, `.opencode/`, `.codebuddy/`, `.joycode/`, or `.qwen/`
 - `hooks/hooks.json`
 - install-state files
 - relevant command/skill files
@@ -187,4 +187,4 @@ Needs approval before apply: <yes/no>
 - `/harness-audit`: deterministic readiness scorecard
 - `/skill-health`: skill quality review
 - `/skill-create`: generate a new skill from local git history
-- `/security-scan`: inspect Claude/OpenCode configuration security
+- `/security-scan`: inspect Agent/OpenCode configuration security

@@ -10,7 +10,7 @@
  * - Compact 5-line summary for registered projects
  * - Unsaved session detection → "Last session wasn't saved. Run /ck:save."
  * - Git activity since last session
- * - Goal mismatch detection vs CLAUDE.md
+ * - Goal mismatch detection vs AGENTS.md
  * - Mini portfolio for unregistered directories
  */
 
@@ -59,8 +59,8 @@ function gitLogSince(projectPath, sinceDate) {
   } catch { return null; }
 }
 
-function extractClaudeMdGoal(projectPath) {
-  const p = resolve(projectPath, 'CLAUDE.md');
+function extractAgentMdGoal(projectPath) {
+  const p = resolve(projectPath, 'AGENTS.md');
   if (!existsSync(p)) return null;
   try {
     const md = readFileSync(p, 'utf8');
@@ -139,10 +139,10 @@ function main() {
       if (gitLine) summaryLines.push(`Git: ${gitLine}`);
 
       // ── Goal mismatch detection ───────────────────────────────────────────
-      const claudeMdGoal = extractClaudeMdGoal(cwd);
+      const claudeMdGoal = extractAgentMdGoal(cwd);
       if (claudeMdGoal && context.goal &&
           claudeMdGoal.toLowerCase().trim() !== context.goal.toLowerCase().trim()) {
-        summaryLines.push(`WARNING Goal mismatch — ck: "${context.goal.slice(0, 40)}" · CLAUDE.md: "${claudeMdGoal.slice(0, 40)}"`);
+        summaryLines.push(`WARNING Goal mismatch — ck: "${context.goal.slice(0, 40)}" · AGENTS.md: "${claudeMdGoal.slice(0, 40)}"`);
         summaryLines.push(`   Run /ck:save with updated goal to sync`);
       }
 
@@ -153,7 +153,7 @@ function main() {
         summaryLines.join('\n'),
       ].join('\n'));
 
-      // Instruct Claude to display compact briefing at session start
+      // Instruct Agent to display compact briefing at session start
       parts.push([
         `---`,
         `## ck: SESSION START`,

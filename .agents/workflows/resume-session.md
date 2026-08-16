@@ -12,7 +12,7 @@ This command is the counterpart to `/save-session`.
 - Starting a new session to continue work from a previous day
 - After starting a fresh session due to context limits
 - When handing off a session file from another source (just provide the file path)
-- Any time you have a session file and want Claude to fully absorb it before proceeding
+- Any time you have a session file and want Agent to fully absorb it before proceeding
 
 ## Usage
 

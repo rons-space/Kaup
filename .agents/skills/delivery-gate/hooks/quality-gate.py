@@ -2,7 +2,7 @@
 """
 Stop hook: quality gate with delivery check.
 Detects incomplete work, stale learning logs, and low disk space.
-Blocks Claude from stopping when a complex task completed without learning capture.
+Blocks Agent from stopping when a complex task completed without learning capture.
 
 Install: cp this file to ~/.claude/scripts/quality-gate.py
 Configure: Add to settings.json hooks.Stop
@@ -129,7 +129,7 @@ def count_edits(text: str) -> int:
 def main() -> None:
     raw = sys.stdin.read()
     # Stop hooks write feedback to stderr, not stdout.
-    # Claude Code reads stderr as the hook's response message.
+    # Antigravity reads stderr as the hook's response message.
     # Do NOT echo raw JSON to stdout — it would overwrite the blocking reason.
 
     # Resolve transcript: Stop hooks may receive raw text OR JSON with transcript_path.

@@ -1,10 +1,10 @@
 ---
-description: Manage Claude Code session history, aliases, and session metadata.
+description: Manage Antigravity session history, aliases, and session metadata.
 ---
 
 # Sessions Command
 
-Manage Claude Code session history - list, load, alias, and edit sessions stored in `~/.claude/session-data/` with legacy reads from `~/.claude/sessions/`.
+Manage Antigravity session history - list, load, alias, and edit sessions stored in `~/.claude/session-data/` with legacy reads from `~/.claude/sessions/`.
 
 ## Usage
 
